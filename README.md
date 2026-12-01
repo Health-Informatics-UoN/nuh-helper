@@ -204,7 +204,8 @@ While this does require repeated manual intervention ...
 A further feature of `shift_excel_dates_inplace()` allows supplying a "clamp date" to control shifted date values.
 At least one previous study collected data which included dates after the study end date.
 The procedure for this study tasked the data technician to change all dates back to the study end date.
-Setting `clamp_date=???` when invoking `shift_excel_dates_inplace()` will clamp all shifted dates in the same manner removing the need for human effort.
+Setting `clamp_date='2026-04-08'` when invoking `shift_excel_dates_inplace()` will clamp all shifted dates in the same manner removing the need for human effort.
+This will perform clamping *after* shifting the dates - so if "Susan" was treated on `2026-04-13` but date shifted by `-5` days ... she'd be unaffected by the clamping above.
 The approach will not change any dates which are not being shifted - even if they extend past this value - with the assumption being that non-shifted dates are not study data.
 
 ### Key parameters (date shifting)
